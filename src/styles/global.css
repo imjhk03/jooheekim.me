@@ -6,24 +6,30 @@
 :root,
 html[data-theme="light"] {
   --background: #F0EEE9;
-  --foreground: #2B2C30;
-  --accent: #9F2436;
-  --muted: #E4E2DD;
-  --border: #D8D6D1;
+  --foreground: #242C30;
+  --accent: #14585E;
+  --accent-fill: #85CED1;
+  --on-accent-fill: #242C30;
+  --muted: #E4E5DF;
+  --border: #D2D8D3;
+  --control-border: #6A7E84;
 }
 
 html[data-theme="dark"] {
-  --background: #2B2C30;
-  --foreground: #F0EEE9;
-  --accent: #6DA9D2;
-  --muted: #3D3E44;
-  --border: #4A4B52;
+  --background: #252C33;
+  --foreground: #EDF2EE;
+  --accent: var(--accent-fill);
+  --muted: #343F47;
+  --border: #4A5961;
+  --control-border: #8B9EA6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent-fill: var(--on-accent-fill);
   --color-muted: var(--muted);
   --color-border: var(--border);
 }
@@ -38,7 +44,7 @@ html[data-theme="dark"] {
     @apply overflow-y-scroll scroll-smooth;
   }
   body {
-    @apply flex min-h-svh flex-col bg-background font-mono text-foreground selection:bg-accent/75 selection:text-background;
+    @apply flex min-h-svh flex-col bg-background font-mono text-foreground selection:bg-accent-fill selection:text-on-accent-fill;
   }
   a,
   button {
